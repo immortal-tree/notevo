@@ -4,7 +4,20 @@ const router = express.Router();
 const notes = []; // in-memory for now
 
 router.get("/", (req, res) => {
-  res.json(notes);
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+  const start = (page - 1) * limit;
+  const end = start + limit;
+
+  const paginated = notes.slice(start, end);
+
+  res.json({
+    page,
+    limit,
+    total: notes.length,
+    totalPages: Math.ceil(notes.length / limit),
+    data: paginated,
+  });
 });
 
 router.post("/", (req, res) => {
