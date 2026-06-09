@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const notes = []; // in-memory for now
+const db = require("../db");
 
 router.get("/", (req, res) => {
   res.json(notes);
