@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const router = express.Router();
 
-const users = []; // in-memory for now
+const db = require("../db");
 
 router.post("/register", async (req, res) => {
   const { email, password } = req.body;
